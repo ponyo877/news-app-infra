@@ -19,7 +19,8 @@ git clone --depth 1 -b "$BRANCH" https://github.com/ponyo877/news-app-backend-re
 ls -lh "$OUT_DIR/news-app"
 
 echo "=== 2. 転送と再起動 ==="
-scp "$OUT_DIR/news-app" "$HOST":/tmp/news-app
-ssh "$HOST" "sudo install -m 755 -o newsapp -g newsapp /tmp/news-app /opt/news-app/news-app && rm /tmp/news-app && sudo systemctl restart news-app && sleep 2 && systemctl is-active news-app && curl -fsS -m 10 http://127.0.0.1:8000/health"
+# check-crawl-health.sh は crawl-health.timer が毎日動かす
+scp "$OUT_DIR/news-app" "$SRC_DIR/scripts/check-crawl-health.sh" "$HOST":/tmp/
+ssh "$HOST" "sudo install -m 755 -o newsapp -g newsapp /tmp/news-app /tmp/check-crawl-health.sh /opt/news-app/ && rm /tmp/news-app /tmp/check-crawl-health.sh && sudo systemctl enable news-app && sudo systemctl restart news-app && sleep 2 && systemctl is-active news-app && curl -fsS -m 10 http://127.0.0.1:8000/health"
 
 echo "=== 完了 ==="

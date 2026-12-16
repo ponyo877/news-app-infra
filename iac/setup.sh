@@ -85,11 +85,9 @@ install -m 644 units/digest.service /etc/systemd/system/
 install -m 644 units/digest.timer /etc/systemd/system/
 install -m 644 units/recs-ingest.service /etc/systemd/system/
 install -m 644 units/recs-ingest.timer /etc/systemd/system/
-install -m 755 ../../news-app-backend-refactor/scripts/check-crawl-health.sh /opt/news-app/check-crawl-health.sh 2>/dev/null || \
-  echo "check-crawl-health.sh は backend リポジトリから /opt/news-app/ へ手動配置してください"
 systemctl daemon-reload
 systemctl enable stock.timer crawl-health.timer digest.timer recs-ingest.timer
-# news-app.service はバイナリ配備後に deploy-app.sh が起動する
+# news-app.service の起動と自動起動の設定、check-crawl-health.sh の配置は deploy-app.sh が行う
 
 echo "=== 完了 ==="
 echo "次: /etc/news-app/env 編集 → MySQLユーザー作成 → ローカルから ./deploy-app.sh <IP>"
