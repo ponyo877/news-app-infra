@@ -71,7 +71,7 @@ e2-micro 自体は無料枠の範囲だが、外部IPの分は課金される。
 |---|---|---|---|
 | `folks-chat.com`(apex) | A・プロキシ済み | **35.247.107.215**(GCP) | **えびてんチャット。2026-08-08 に誤変更した当該レコード** |
 | `osusumou` / `umm-app` | A | 35.185.233.40 | おすすもう / 練習場検索 |
-| `p2p` | A | 35.227.160.217 | P2P |
+| `p2p` | A・プロキシ済み | 141.147.165.70(OCI) | P2P 対戦。まとめくんと同居(`iac/nginx/p2p.conf`)。普段は停止していて、接続が来たときだけ動く |
 | `chatsh` | CNAME・DNSのみ | ghs.googlehosted.com | chatsh gRPC(Cloud Run) |
 | `ogper` / `ogp-playground` / `sns-ogp` / `zennq-img` | R2 | — | 各種OGP画像 |
 | `aws` / `dev` / `_dmarc` / `_domainkey` / `e` ほか | NS | dns1・dns2.onamae.com | 委譲 |
