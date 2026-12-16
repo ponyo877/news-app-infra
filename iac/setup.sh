@@ -60,6 +60,9 @@ systemctl enable --now redis-server
 echo "=== 6. nginx ==="
 install -m 644 nginx/matome.conf /etc/nginx/sites-available/matome.conf
 ln -sf /etc/nginx/sites-available/matome.conf /etc/nginx/sites-enabled/matome.conf
+# 同居している p2p.folks-chat.com。サーバ本体は easy-matchmaking と easy-rating の各リポジトリの deploy/ で入れる
+install -m 644 nginx/p2p.conf /etc/nginx/sites-available/p2p.conf
+ln -sf /etc/nginx/sites-available/p2p.conf /etc/nginx/sites-enabled/p2p.conf
 rm -f /etc/nginx/sites-enabled/default
 # 既存リポジトリのプライバシーポリシー等を配置
 mkdir -p /var/www/static/privacy_policy /var/www/static/eula
